@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_app/home_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -6,12 +7,13 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: Text('Login Screen')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('Login Screen', style: TextStyle(fontSize: 30)),
-            SizedBox(height: 30),
+            SizedBox(height: 20),
             Padding(
               padding: EdgeInsets.all(15),
               child: TextField(
@@ -30,7 +32,15 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
             ),
-            TextButton(onPressed: () {}, child: Text('Login')),
+            TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomeScreen()),
+                );
+              },
+              child: Text('Login'),
+            ),
           ],
         ),
       ),
