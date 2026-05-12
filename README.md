@@ -1,16 +1,44 @@
-# task_manager_app
+# 📝 Task Manager App (Flutter)
 
-A new Flutter project.
+A simple and clean Task Manager app built with Flutter.  
+It allows users to add, complete, and delete tasks with local persistence using SharedPreferences.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## ✨ Features
 
-A few resources to get you started if this is your first Flutter project:
+- ➕ Add new tasks
+- ✔️ Mark tasks as completed
+- 🗑️ Delete tasks
+- 💾 Save tasks locally (SharedPreferences)
+- 🎨 Clean and modern UI
+- 📱 Responsive design
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📸 Screens
+
+### Login Screen
+- Email & Password validation
+- Clean UI with gradient background
+
+### Home Screen
+- Task list with cards
+- Checkbox for completion
+- Delete button for each task
+
+---
+
+## 🛠️ Tech Stack
+
+- Flutter
+- Dart
+- SharedPreferences (Local Storage)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the project
+```bash
+git clone https://github.com/your-username/task_manager_app.git
