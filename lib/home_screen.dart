@@ -19,7 +19,6 @@ class _HomeScreenState extends State<HomeScreen> {
     loadTasks();
   }
 
-  // Load tasks
   void loadTasks() async {
     final prefs = await SharedPreferences.getInstance();
     final data = prefs.getString('tasks');
@@ -31,15 +30,13 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // Save tasks
   void saveTasks() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('tasks', jsonEncode(tasks));
   }
 
-  // Add task
   void addTask(String task) {
-    if (task.isEmpty) return;
+    if (task.trim().isEmpty) return;
 
     setState(() {
       tasks.add({
@@ -52,7 +49,6 @@ class _HomeScreenState extends State<HomeScreen> {
     controller.clear();
   }
 
-  // Toggle complete
   void toggleTask(int index) {
     setState(() {
       tasks[index]["isDone"] = !tasks[index]["isDone"];
@@ -61,7 +57,6 @@ class _HomeScreenState extends State<HomeScreen> {
     saveTasks();
   }
 
-  // Delete task
   void deleteTask(int index) {
     setState(() {
       tasks.removeAt(index);
@@ -73,61 +68,101 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("To Do List")),
+      backgroundColor: Colors.grey[100],
+
+      // ⭐ AppBar محسن
+      appBar: AppBar(
+        title: const Text("My Tasks"),
+        centerTitle: true,
+        backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        actions: const [
+          Icon(Icons.task_alt),
+          SizedBox(width: 15),
+        ],
+      ),
+
       body: Column(
         children: [
-          // Input
+          // ⭐ Input Box
           Padding(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(12),
             child: Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: controller,
                     decoration: InputDecoration(
-                      hintText: "Enter task...",
-                      border: OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.edit_note),
+                      hintText: "Add a new task...",
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                   ),
                 ),
-                SizedBox(width: 10),
-                ElevatedButton(
+                const SizedBox(width: 10),
+
+                // ⭐ زر إضافة بأيقونة
+                FloatingActionButton(
+                  mini: true,
+                  backgroundColor: Colors.indigo,
                   onPressed: () => addTask(controller.text),
-                  child: Text("Add"),
+                  child: const Icon(Icons.add, color: Colors.white),
                 )
               ],
             ),
           ),
 
-          // List
+          // ⭐ List
           Expanded(
             child: ListView.builder(
               itemCount: tasks.length,
               itemBuilder: (context, index) {
                 final task = tasks[index];
 
-                return ListTile(
-                  leading: Checkbox(
-                    value: task["isDone"],
-                    onChanged: (_) => toggleTask(index),
+                return Card(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  title: Text(
-                    task["title"],
-                    style: TextStyle(
-                      fontSize: 18,
-                      decoration: task["isDone"]
-                          ? TextDecoration.lineThrough
-                          : null,
+                  child: ListTile(
+                    leading: IconButton(
+                      icon: Icon(
+                        task["isDone"]
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked,
+                        color:
+                            task["isDone"] ? Colors.green : Colors.grey,
+                      ),
+                      onPressed: () => toggleTask(index),
                     ),
-                  ),
-                  trailing: IconButton(
-                    icon: Icon(Icons.delete),
-                    onPressed: () => deleteTask(index),
+
+                    title: Text(
+                      task["title"],
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        decoration: task["isDone"]
+                            ? TextDecoration.lineThrough
+                            : null,
+                      ),
+                    ),
+
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete, color: Colors.red),
+                      onPressed: () => deleteTask(index),
+                    ),
                   ),
                 );
               },
             ),
-          )
+          ),
         ],
       ),
     );
