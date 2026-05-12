@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
 class TaskItem extends StatelessWidget {
+  // ignore: prefer_typing_uninitialized_variables, strict_top_level_inference
   final task;
+  // ignore: prefer_typing_uninitialized_variables, strict_top_level_inference
   final toggleTask;
+  // ignore: prefer_typing_uninitialized_variables, strict_top_level_inference
   final index;
+  // ignore: prefer_typing_uninitialized_variables, strict_top_level_inference
   final deleteTask;
   const TaskItem({
     super.key,

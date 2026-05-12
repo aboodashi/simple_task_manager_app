@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:task_manager_app/login_screen.dart';
+import 'package:task_manager_app/screens/login_screen.dart';
 
 void main() {
   runApp(const MyApp());
