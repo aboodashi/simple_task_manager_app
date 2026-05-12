@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -9,11 +10,25 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int count = 0;
+  @override
+  void initState() {
+    super.initState();
+    loadCounter();
+  }
 
-  void counterIncrease() {
+  // load saved counter value
+  void loadCounter() async {
+    final prefs = await SharedPreferences.getInstance();
+    count = prefs.getInt('counter') ?? 0;
+  }
+
+  // Increase + save
+  void counterIncrease() async {
+    final pref = await SharedPreferences.getInstance();
     setState(() {
       count++;
     });
+    pref.setInt('counter', count);
   }
 
   @override
@@ -27,9 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("$count", style: TextStyle(fontSize: 40)),
-          ],
+          children: [Text("$count", style: TextStyle(fontSize: 40))],
         ),
       ),
     );
