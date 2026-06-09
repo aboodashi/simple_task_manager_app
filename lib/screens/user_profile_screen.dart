@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:task_manager_app/models/user_model.dart';
 import 'package:task_manager_app/screens/home_screen.dart';
-import 'package:task_manager_app/screens/login_screen.dart';
 import 'package:task_manager_app/services/auth_service.dart';
 
 class UserProfileScreen extends StatelessWidget {

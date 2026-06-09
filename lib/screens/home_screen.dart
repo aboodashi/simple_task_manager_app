@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_manager_app/providers/task_provider.dart';
 import 'package:task_manager_app/screens/users_screen.dart';
+import 'package:task_manager_app/services/auth_service.dart';
 import 'package:task_manager_app/widgets/task_item.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,16 +17,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void addTask(String task) {
     if (task.trim().isEmpty) return;
-    Provider.of<TaskProvider>(context, listen: false).addTask(task);
+    context.read<TaskProvider>().addTask(task);
     controller.clear();
   }
 
   void toggleTask(int index) {
-    Provider.of<TaskProvider>(context, listen: false).toggleTask(index);
+    context.read<TaskProvider>().toggleTask(index);
   }
 
   void deleteTask(int index) {
-    Provider.of<TaskProvider>(context, listen: false).deleteTask(index);
+    context.read<TaskProvider>().deleteTask(index);
   }
 
   void _showAddTaskBottomSheet(BuildContext context) {
@@ -69,7 +70,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Colors.indigo, width: 2),
+                    borderSide: const BorderSide(
+                      color: Colors.indigo,
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -106,8 +110,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final taskProvider = Provider.of<TaskProvider>(context);
-    final tasks = taskProvider.tasks;
+    final tasks = context.select<TaskProvider, List<Map<String, dynamic>>>(
+      (provider) => provider.tasks,
+    );
 
     return Scaffold(
       backgroundColor: Colors.grey[100],
@@ -132,8 +137,15 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: "Logout",
-            onPressed: () {
-              Navigator.of(context).pop();
+            onPressed: () async {
+              await AuthService().signOut();
+              if (context.mounted) {
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/login',
+                  (route) => false,
+                );
+              }
             },
           ),
         ],
