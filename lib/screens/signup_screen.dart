@@ -1,5 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:task_manager_app/screens/user_profile_screen.dart';
+import 'package:task_manager_app/services/auth_service.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -13,7 +14,8 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  
+  final AuthService _authService = AuthService();
+
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -34,22 +36,17 @@ class _SignupScreenState extends State<SignupScreen> {
     });
 
     try {
-      final UserCredential userCredential = await FirebaseAuth.instance
-          .createUserWithEmailAndPassword(
-        email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
+      await _authService.signUp(
+        _nameController.text,
+        _emailController.text,
+        _passwordController.text,
       );
 
-      // Update name in FirebaseAuth profile
-      if (userCredential.user != null) {
-        await userCredential.user!.updateDisplayName(_nameController.text.trim());
-      }
-
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Registration Successful! Please log in.')),
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const UserProfileScreen()),
         );
-        Navigator.pop(context); // Go back to login screen
       }
     } on FirebaseAuthException catch (e) {
       setState(() {
@@ -122,7 +119,10 @@ class _SignupScreenState extends State<SignupScreen> {
                           const SizedBox(height: 15),
                           Text(
                             _errorMessage!,
-                            style: const TextStyle(color: Colors.red, fontSize: 14),
+                            style: const TextStyle(
+                              color: Colors.red,
+                              fontSize: 14,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -155,7 +155,9 @@ class _SignupScreenState extends State<SignupScreen> {
                             if (value == null || value.isEmpty) {
                               return 'Please enter your email';
                             }
-                            if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                            if (!RegExp(
+                              r'^[^@]+@[^@]+\.[^@]+',
+                            ).hasMatch(value)) {
                               return 'Enter a valid email';
                             }
                             return null;
@@ -213,7 +215,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Icon(Icons.app_registration, color: Colors.white),
+                                : const Icon(
+                                    Icons.app_registration,
+                                    color: Colors.white,
+                                  ),
                             label: const Text(
                               "Sign Up",
                               style: TextStyle(
