@@ -20,11 +20,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void toggleTask(int index) {
-    // Stub - to be connected to Provider in next commit
+    Provider.of<TaskProvider>(context, listen: false).toggleTask(index);
   }
 
   void deleteTask(int index) {
-    // Stub - to be connected to Provider in next commit
+    Provider.of<TaskProvider>(context, listen: false).deleteTask(index);
   }
 
   @override
