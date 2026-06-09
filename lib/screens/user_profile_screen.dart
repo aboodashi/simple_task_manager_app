@@ -37,6 +37,7 @@ class UserProfileScreen extends StatelessWidget {
                 userModel?.name ?? currentUser?.displayName ?? 'Firebase User';
             final String email =
                 userModel?.email ?? currentUser?.email ?? 'No Email';
+            final DateTime? createdAt = userModel?.createdAt;
             final String avatarUrl =
                 'https://ui-avatars.com/api/?name=${Uri.encodeComponent(name)}&background=6366F1&color=fff&size=150';
 
@@ -47,6 +48,7 @@ class UserProfileScreen extends StatelessWidget {
               avatarUrl: avatarUrl,
               isCurrentUser: true,
               uid: currentUser?.uid,
+              createdAt: createdAt,
             );
           },
         ),
@@ -84,6 +86,7 @@ class UserProfileScreen extends StatelessWidget {
     required String avatarUrl,
     required bool isCurrentUser,
     String? uid,
+    DateTime? createdAt,
   }) {
     return SingleChildScrollView(
       child: Column(
@@ -151,6 +154,15 @@ class UserProfileScreen extends StatelessWidget {
                       label: 'Email',
                       value: email,
                     ),
+                    if (createdAt != null) ...[
+                      const Divider(height: 30),
+                      _buildProfileRow(
+                        icon: Icons.calendar_today_outlined,
+                        label: 'Member Since',
+                        value:
+                            '${createdAt.year}-${createdAt.month.toString().padLeft(2, '0')}-${createdAt.day.toString().padLeft(2, '0')}',
+                      ),
+                    ],
                     if (isCurrentUser && uid != null) ...[
                       const Divider(height: 30),
                       _buildProfileRow(
