@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:task_manager_app/models/user_model.dart';
 import 'package:task_manager_app/screens/home_screen.dart';
@@ -12,7 +11,7 @@ class UserProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentUser = FirebaseAuth.instance.currentUser;
+    final currentUser = _authService.currentUser;
     final bool isCurrentUser = user == null;
 
     if (isCurrentUser) {
