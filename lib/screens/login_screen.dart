@@ -41,10 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const UserProfileScreen()),
-        );
+        Navigator.pushReplacementNamed(context, '/profile');
       }
     } on FirebaseAuthException catch (e) {
       setState(() {
@@ -201,12 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         TextButton(
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const SignupScreen(),
-                              ),
-                            );
+                            Navigator.pushNamed(context, '/signup');
                           },
                           child: const Text(
                             "Don't have an account? Sign Up",

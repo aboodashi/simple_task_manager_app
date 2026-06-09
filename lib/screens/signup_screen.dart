@@ -43,10 +43,7 @@ class _SignupScreenState extends State<SignupScreen> {
       );
 
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const UserProfileScreen()),
-        );
+        Navigator.pushReplacementNamed(context, '/profile');
       }
     } on FirebaseAuthException catch (e) {
       setState(() {

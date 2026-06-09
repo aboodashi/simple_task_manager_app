@@ -189,10 +189,7 @@ class UserProfileScreen extends StatelessWidget {
                         style: TextStyle(fontSize: 16),
                       ),
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const HomeScreen()),
-                        );
+                        Navigator.pushNamed(context, '/home');
                       },
                     ),
                   ),
@@ -214,13 +211,11 @@ class UserProfileScreen extends StatelessWidget {
                         style: TextStyle(fontSize: 16),
                       ),
                       onPressed: () async {
-                        await FirebaseAuth.instance.signOut();
+                        await _authService.signOut();
                         if (context.mounted) {
-                          Navigator.pushAndRemoveUntil(
+                          Navigator.pushNamedAndRemoveUntil(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => const LoginScreen(),
-                            ),
+                            '/login',
                             (route) => false,
                           );
                         }
