@@ -1,6 +1,6 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
+import 'package:task_manager_app/providers/task_provider.dart';
 import 'package:task_manager_app/widgets/task_item.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -11,60 +11,27 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Map<String, dynamic>> tasks = [];
   TextEditingController controller = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    loadTasks();
-  }
-
-  void loadTasks() async {
-    final prefs = await SharedPreferences.getInstance();
-    final data = prefs.getString('tasks');
-
-    if (data != null) {
-      setState(() {
-        tasks = List<Map<String, dynamic>>.from(jsonDecode(data));
-      });
-    }
-  }
-
-  void saveTasks() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('tasks', jsonEncode(tasks));
-  }
 
   void addTask(String task) {
     if (task.trim().isEmpty) return;
-
-    setState(() {
-      tasks.add({"title": task, "isDone": false});
-    });
-
-    saveTasks();
+    Provider.of<TaskProvider>(context, listen: false).addTask(task);
     controller.clear();
   }
 
   void toggleTask(int index) {
-    setState(() {
-      tasks[index]["isDone"] = !tasks[index]["isDone"];
-    });
-
-    saveTasks();
+    // Stub - to be connected to Provider in next commit
   }
 
   void deleteTask(int index) {
-    setState(() {
-      tasks.removeAt(index);
-    });
-
-    saveTasks();
+    // Stub - to be connected to Provider in next commit
   }
 
   @override
   Widget build(BuildContext context) {
+    final taskProvider = Provider.of<TaskProvider>(context);
+    final tasks = taskProvider.tasks;
+
     return Scaffold(
       backgroundColor: Colors.grey[100],
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:task_manager_app/screens/users_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:task_manager_app/providers/task_provider.dart';
+import 'package:task_manager_app/screens/login_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,10 +12,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: UsersScreen(),
-      //  LoginScreen()
+    return ChangeNotifierProvider<TaskProvider>(
+      create: (_) => TaskProvider(),
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: LoginScreen(),
+      ),
     );
   }
 }
