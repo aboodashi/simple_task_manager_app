@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import 'user_profile_screen.dart';
 
 class UsersScreen extends StatefulWidget {
   const UsersScreen({super.key});
@@ -33,6 +34,14 @@ class _UsersScreenState extends State<UsersScreen> {
                 return ListTile(
                   title: Text(user['name'] ?? ''),
                   subtitle: Text(user['email'] ?? ''),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => UserProfileScreen(user: user),
+                      ),
+                    );
+                  },
                 );
               },
             );
