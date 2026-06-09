@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager_app/models/user_model.dart';
-import 'package:task_manager_app/screens/home_screen.dart';
 import 'package:task_manager_app/services/auth_service.dart';
 
 class UserProfileScreen extends StatelessWidget {
   final dynamic user;
   final AuthService _authService = AuthService();
 
-  const UserProfileScreen({super.key, this.user});
+  UserProfileScreen({super.key, this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +81,7 @@ class UserProfileScreen extends StatelessWidget {
   }
 
   Widget _buildProfileBody({
+    Key? key,
     required BuildContext context,
     required String name,
     required String email,
@@ -91,6 +91,7 @@ class UserProfileScreen extends StatelessWidget {
     DateTime? createdAt,
   }) {
     return SingleChildScrollView(
+      key: key,
       child: Column(
         children: [
           // Top Header styling

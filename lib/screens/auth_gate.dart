@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:task_manager_app/screens/login_screen.dart';
 import 'package:task_manager_app/screens/user_profile_screen.dart';
 import 'package:task_manager_app/services/auth_service.dart';
@@ -19,7 +18,7 @@ class AuthGate extends StatelessWidget {
         }
 
         if (snapshot.hasData) {
-          return const UserProfileScreen();
+          return UserProfileScreen();
         }
 
         return const LoginScreen();
