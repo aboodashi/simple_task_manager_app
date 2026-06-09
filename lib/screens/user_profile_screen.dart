@@ -40,14 +40,18 @@ class UserProfileScreen extends StatelessWidget {
             final String avatarUrl =
                 'https://ui-avatars.com/api/?name=${Uri.encodeComponent(name)}&background=6366F1&color=fff&size=150';
 
-            return _buildProfileBody(
-              context: context,
-              name: name,
-              email: email,
-              avatarUrl: avatarUrl,
-              isCurrentUser: true,
-              uid: currentUser?.uid,
-              createdAt: createdAt,
+            return AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              child: _buildProfileBody(
+                key: ValueKey(name + email),
+                context: context,
+                name: name,
+                email: email,
+                avatarUrl: avatarUrl,
+                isCurrentUser: true,
+                uid: currentUser?.uid,
+                createdAt: createdAt,
+              ),
             );
           },
         ),

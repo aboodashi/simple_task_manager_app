@@ -151,34 +151,39 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
-      body: tasks.isEmpty
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.checklist, size: 80, color: Colors.grey[400]),
-                  const SizedBox(height: 16),
-                  Text(
-                    "No tasks yet. Tap + to add one!",
-                    style: TextStyle(color: Colors.grey[600], fontSize: 16),
-                  ),
-                ],
-              ),
-            )
-          : ListView.builder(
-              padding: const EdgeInsets.only(top: 8, bottom: 80),
-              itemCount: tasks.length,
-              itemBuilder: (context, index) {
-                final task = tasks[index];
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 300),
+        child: tasks.isEmpty
+            ? Center(
+                key: const ValueKey('emptyTasks'),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.checklist, size: 80, color: Colors.grey[400]),
+                    const SizedBox(height: 16),
+                    Text(
+                      "No tasks yet. Tap + to add one!",
+                      style: TextStyle(color: Colors.grey[600], fontSize: 16),
+                    ),
+                  ],
+                ),
+              )
+            : ListView.builder(
+                key: const ValueKey('taskList'),
+                padding: const EdgeInsets.only(top: 8, bottom: 80),
+                itemCount: tasks.length,
+                itemBuilder: (context, index) {
+                  final task = tasks[index];
 
-                return TaskItem(
-                  task: task,
-                  deleteTask: deleteTask,
-                  index: index,
-                  toggleTask: toggleTask,
-                );
-              },
-            ),
+                  return TaskItem(
+                    task: task,
+                    deleteTask: deleteTask,
+                    index: index,
+                    toggleTask: toggleTask,
+                  );
+                },
+              ),
+      ),
 
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddTaskBottomSheet(context),

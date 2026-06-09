@@ -85,12 +85,16 @@ class _SignupScreenState extends State<SignupScreen> {
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(20),
-              child: Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                elevation: 10,
-                child: Padding(
+              child: AnimatedScale(
+                duration: const Duration(milliseconds: 200),
+                scale: _isLoading ? 0.98 : 1.0,
+                curve: Curves.easeOut,
+                child: Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  elevation: 10,
+                  child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Form(
                     key: _formKey,
